@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://np7mgywmvvtk"]
+
+[ext_resource type="Script" uid="uid://b6ttiq3lej6yg" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dsufkhoxkrf1e" path="res://limb.gd" id="2_onrkg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eae6q"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w3c58"]
+emission_enabled = true
+emission = Color(0, 0.8039216, 0.7411765, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_eae6q"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rh3xb"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rh3xb"]
+height = 0.5
+radius = 0.3
+
+[node name="Player" type="CharacterBody3D" unique_id=1498465]
+collision_layer = 2
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1685117532]
+mesh = SubResource("CylinderMesh_eae6q")
+surface_material_override/0 = SubResource("StandardMaterial3D_w3c58")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=422073174]
+shape = SubResource("CylinderShape3D_eae6q")
+
+[node name="Left_Hand" type="CharacterBody3D" parent="." unique_id=1034402971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+collision_layer = 2
+script = ExtResource("2_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Hand" unique_id=268472782]
+mesh = SubResource("CylinderMesh_rh3xb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Hand" unique_id=1696595490]
+shape = SubResource("CylinderShape3D_rh3xb")
+
+[node name="Right_Hand" type="CharacterBody3D" parent="." unique_id=1155618127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+collision_layer = 2
+script = ExtResource("2_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Hand" unique_id=751009272]
+mesh = SubResource("CylinderMesh_rh3xb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Hand" unique_id=1416583479]
+shape = SubResource("CylinderShape3D_rh3xb")
+
+[node name="Left_Foot" type="CharacterBody3D" parent="." unique_id=1626865116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+collision_layer = 2
+script = ExtResource("2_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Foot" unique_id=1195948811]
+mesh = SubResource("CylinderMesh_rh3xb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Foot" unique_id=1446373882]
+shape = SubResource("CylinderShape3D_rh3xb")
+
+[node name="Right_Foot" type="CharacterBody3D" parent="." unique_id=1198687028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+collision_layer = 2
+script = ExtResource("2_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Foot" unique_id=1454715673]
+mesh = SubResource("CylinderMesh_rh3xb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Foot" unique_id=1182145892]
+shape = SubResource("CylinderShape3D_rh3xb")
