@@ -13,23 +13,25 @@ func _ready() -> void:
 	left_foot.key = "left_foot"
 	right_foot.key = "right_foot"
 	
-	left_hand.bounds = [-2.0, -0.5, -1.5, -0.5]
-	right_hand.bounds = [0.5, 2.0, -1.5, -0.5]
-	left_foot.bounds = [-1.5, -0.5, 0.8, 2.0]
-	right_foot.bounds = [0.5, 1.5, 0.8, 2.0]
+	left_hand.bounds = [-2.0, -0.5, -2.0, -0.5]
+	right_hand.bounds = [0.5, 2.0, -2.0, -0.5]
+	left_foot.bounds = [-1.5, -0.5, 1.0, 2.5]
+	right_foot.bounds = [0.5, 1.5, 1.0, 2.5]
 
 
 func _physics_process(_delta: float) -> void:
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var input_dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction and !Input.is_action_pressed("left_hand") and !Input.is_action_pressed("right_hand") and !Input.is_action_pressed("left_foot") and !Input.is_action_pressed("right_foot"):
-		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+	eval_keys()
 
 	move_and_slide()
+
+
+func eval_keys() -> void:
+	if !Input.is_action_pressed("left_hand") and !Input.is_action_pressed("right_hand") and !Input.is_action_pressed("left_foot") and !Input.is_action_pressed("right_foot"):
+		if Input.is_action_just_pressed("left"):
+			position.x -= 1.0
+		if Input.is_action_just_pressed("right"):
+			position.x += 1.0
+		if Input.is_action_just_pressed("up"):
+			position.z -= 1.0
+		if Input.is_action_just_pressed("down"):
+			position.z += 1.0

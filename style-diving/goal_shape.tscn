@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://de4qt2ub7yxea"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kr401"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eae6q"]
+blend_mode = 1
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_vo4jf"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aw5vu"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qdmln"]
+height = 0.5
+radius = 0.3
+
+[node name="GoalShape" type="CharacterBody3D" unique_id=1888633942]
+collision_layer = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=966715081]
+mesh = SubResource("CylinderMesh_kr401")
+surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1010349138]
+shape = SubResource("CylinderShape3D_vo4jf")
+
+[node name="Left_Hand" type="CharacterBody3D" parent="." unique_id=2058280201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Hand" unique_id=582015447]
+mesh = SubResource("CylinderMesh_aw5vu")
+surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Hand" unique_id=1155242471]
+shape = SubResource("CylinderShape3D_qdmln")
+
+[node name="Right_Hand" type="CharacterBody3D" parent="." unique_id=422379760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Hand" unique_id=1702383109]
+mesh = SubResource("CylinderMesh_aw5vu")
+surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Hand" unique_id=620576591]
+shape = SubResource("CylinderShape3D_qdmln")
+
+[node name="Left_Foot" type="CharacterBody3D" parent="." unique_id=1150963926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Foot" unique_id=1474396073]
+mesh = SubResource("CylinderMesh_aw5vu")
+surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Foot" unique_id=1220656227]
+shape = SubResource("CylinderShape3D_qdmln")
+
+[node name="Right_Foot" type="CharacterBody3D" parent="." unique_id=1467066964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+collision_layer = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Foot" unique_id=1439842726]
+mesh = SubResource("CylinderMesh_aw5vu")
+surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Foot" unique_id=1902129382]
+shape = SubResource("CylinderShape3D_qdmln")
