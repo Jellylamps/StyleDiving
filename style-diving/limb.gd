@@ -4,6 +4,7 @@ extends CharacterBody3D
 const SPEED = 2.0
 var key = ""
 var bounds = [-2.0, 2.0, -3.0, 3.0]
+var enabled = true
 
 
 func _physics_process(_delta: float) -> void:
@@ -13,7 +14,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func eval_keys() -> void:
-	if Input.is_action_pressed(key):
+	if Input.is_action_pressed(key) and enabled:
 		if Input.is_action_just_pressed("left"):
 			position.x -= 0.5
 		if Input.is_action_just_pressed("right"):

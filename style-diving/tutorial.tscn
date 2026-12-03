@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://brn7s10bmvvd2"]
+
+[ext_resource type="Script" uid="uid://ccp60cbuq2c18" path="res://tutorial.gd" id="1_7n6eb"]
+
+[node name="Tutorial" type="Control" unique_id=1119117711]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7n6eb")
+
+[node name="Label" type="Label" parent="." unique_id=187272194]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -397.5
+offset_right = 397.5
+offset_bottom = 567.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+text = "In StyleDiving, the objective of the game is to score
+points by matching  the player to the transparent red
+\"goal shape\" as many times as you can until time runs out.
+
+You can move your entire player character with the arrow keys
+(keyboard) or the d-pad (controller) as long as no limbs are active.
+
+You can activate a limb by holding down its individual input
+and move it while active with the arrow keys or d-pad.
+Multiple limbs can be active at the same time.
+
+Left Hand (upper left): \"2\" or \"w\" (kb) / left bumper (controller)
+Right Hand (upper right): \"3\" or \"e\" (kb) / right bumper (controller)
+Left Foot (bottom left): \"1\" or \"a\" (kb) / left trigger (controller)
+Right Foot (bottom right) \"4\" or \"f\" (kb) / right trigger (controller)"
+
+[node name="Back" type="Button" parent="." unique_id=1071618176]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -73.0
+offset_right = 60.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://ciw56hqeldxf"]
 
+[ext_resource type="Script" uid="uid://cu8vvldu0rnf8" path="res://style_diving.gd" id="1_2uw4v"]
 [ext_resource type="PackedScene" uid="uid://np7mgywmvvtk" path="res://player.tscn" id="1_w3c58"]
 [ext_resource type="PackedScene" uid="uid://de4qt2ub7yxea" path="res://goal_shape.tscn" id="2_04oqj"]
+[ext_resource type="Shader" uid="uid://4re5p86icgit" path="res://pause.gdshader" id="5_0k6il"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0ij6v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -14,7 +16,12 @@ sky_material = SubResource("ProceduralSkyMaterial_0ij6v")
 background_mode = 2
 sky = SubResource("Sky_w3c58")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eae6q"]
+shader = ExtResource("5_0k6il")
+shader_parameter/amount = 3.0000001425
+
 [node name="StyleDiving" type="Node3D" unique_id=1299601803]
+script = ExtResource("1_2uw4v")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1844859072]
 environment = SubResource("Environment_04oqj")
@@ -31,3 +38,134 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1
 
 [node name="GoalShape" parent="." unique_id=1888633942 instance=ExtResource("2_04oqj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 2)
+
+[node name="HUD" type="ColorRect" parent="." unique_id=859957929]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 100.0
+grow_horizontal = 2
+color = Color(0.023529412, 0.5019608, 0.78431374, 0.60784316)
+
+[node name="BoxContainer" type="BoxContainer" parent="HUD" unique_id=824757929]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -218.5
+offset_top = -34.5
+offset_right = 218.5
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HUD/BoxContainer" unique_id=922090554]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Score" type="Label" parent="HUD/BoxContainer/MarginContainer" unique_id=1110276391]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "   Score: 0"
+
+[node name="MarginContainer2" type="MarginContainer" parent="HUD/BoxContainer" unique_id=1407563728]
+layout_mode = 2
+
+[node name="Spacer" type="Label" parent="HUD/BoxContainer/MarginContainer2" unique_id=165279317]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "                                       "
+
+[node name="MarginContainer3" type="MarginContainer" parent="HUD/BoxContainer" unique_id=22085580]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="Time" type="Label" parent="HUD/BoxContainer/MarginContainer3" unique_id=2053373188]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Time: 0.00"
+
+[node name="Blur" type="ColorRect" parent="." unique_id=1663859742]
+visible = false
+material = SubResource("ShaderMaterial_eae6q")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PauseMenu" type="MarginContainer" parent="." unique_id=1690606053]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.0
+offset_top = -24.0
+offset_right = 91.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=1828476770]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Resume" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1832124516]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Resume"
+
+[node name="Menu" type="Button" parent="PauseMenu/VBoxContainer" unique_id=772966496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Main Menu"
+
+[node name="EndMenu" type="MarginContainer" parent="." unique_id=824168740]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -103.0
+offset_top = -87.5
+offset_right = 103.0
+offset_bottom = 87.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EndMenu" unique_id=1877994465]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EndText" type="Label" parent="EndMenu/VBoxContainer" unique_id=796004154]
+layout_mode = 2
+theme_override_font_sizes/font_size = 60
+text = "Final Score: 0"
+horizontal_alignment = 1
+
+[node name="Menu" type="Button" parent="EndMenu/VBoxContainer" unique_id=1655726718]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Main Menu"
+
+[node name="Quit" type="Button" parent="EndMenu/VBoxContainer" unique_id=1129970905]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+disabled = true
+text = "Quit"
+
+[connection signal="pressed" from="PauseMenu/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="EndMenu/VBoxContainer/Menu" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="EndMenu/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -36,10 +36,10 @@ theme_override_font_sizes/font_size = 32
 text = "Play"
 script = ExtResource("1_06t4h")
 
-[node name="Leaderboard" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1473194603]
+[node name="Tutorial" type="Button" parent="MarginContainer/VBoxContainer" unique_id=1473194603]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
-text = "Leaderboard"
+text = "Tutorial"
 
 [node name="Quit" type="Button" parent="MarginContainer/VBoxContainer" unique_id=512560822]
 layout_mode = 2
@@ -47,5 +47,5 @@ theme_override_font_sizes/font_size = 32
 text = "Quit"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/Leaderboard" to="." method="_on_leaderboard_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Tutorial" to="." method="_on_tutorial_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]
