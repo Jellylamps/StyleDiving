@@ -6,6 +6,9 @@ var key = ""
 var bounds = [-2.0, 2.0, -3.0, 3.0]
 var enabled = true
 
+@onready var mesh = $MeshInstance3D
+@onready var glow = $Glow
+
 
 func _physics_process(_delta: float) -> void:
 	eval_keys()
@@ -14,7 +17,9 @@ func _physics_process(_delta: float) -> void:
 
 
 func eval_keys() -> void:
-	if Input.is_action_pressed(key) and enabled:
+	if enabled and Input.is_action_pressed(key):
+		mesh.hide()
+		glow.show()
 		if Input.is_action_just_pressed("left"):
 			position.x -= 0.5
 		if Input.is_action_just_pressed("right"):
@@ -23,5 +28,8 @@ func eval_keys() -> void:
 			position.z -= 0.5
 		if Input.is_action_just_pressed("down"):
 			position.z += 0.5
+	else:
+		mesh.show()
+		glow.hide()
 	position.x = min(max(bounds[0], position.x), bounds[1])
 	position.z = min(max(bounds[2], position.z), bounds[3])

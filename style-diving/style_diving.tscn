@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://np7mgywmvvtk" path="res://player.tscn" id="1_w3c58"]
 [ext_resource type="PackedScene" uid="uid://de4qt2ub7yxea" path="res://goal_shape.tscn" id="2_04oqj"]
 [ext_resource type="Shader" uid="uid://4re5p86icgit" path="res://pause.gdshader" id="5_0k6il"]
+[ext_resource type="AudioStream" uid="uid://civ0go5qcya0k" path="res://whoosh.mp3" id="5_7vccs"]
+[ext_resource type="AudioStream" uid="uid://ctvw23fw07l3d" path="res://match.mp3" id="6_7vccs"]
+[ext_resource type="AudioStream" uid="uid://dupv5smhwy8gu" path="res://fail.mp3" id="7_dmvxl"]
+[ext_resource type="AudioStream" uid="uid://ujxjxmgt0qhm" path="res://pause.mp3" id="8_vhkqg"]
+[ext_resource type="AudioStream" uid="uid://d3cv8cd5nc46q" path="res://move.mp3" id="9_2bo81"]
+[ext_resource type="AudioStream" uid="uid://dj2ce4m1d8o3d" path="res://music.mp3" id="9_maqxm"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0ij6v"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,6 +25,14 @@ sky = SubResource("Sky_w3c58")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_eae6q"]
 shader = ExtResource("5_0k6il")
 shader_parameter/amount = 3.0000001425
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rh3xb"]
+emission_enabled = true
+emission = Color(0.24790001, 0.508195, 0.67, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_eae6q"]
+material = SubResource("StandardMaterial3D_rh3xb")
+size = Vector2(50, 30)
 
 [node name="StyleDiving" type="Node3D" unique_id=1299601803]
 script = ExtResource("1_2uw4v")
@@ -115,12 +129,14 @@ theme_override_constants/separation = 8
 
 [node name="Resume" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1832124516]
 layout_mode = 2
+focus_neighbor_top = NodePath("../Menu")
 theme_override_font_sizes/font_size = 32
 disabled = true
 text = "Resume"
 
 [node name="Menu" type="Button" parent="PauseMenu/VBoxContainer" unique_id=772966496]
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../Resume")
 theme_override_font_sizes/font_size = 32
 disabled = true
 text = "Main Menu"
@@ -153,6 +169,7 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_top = NodePath("../Quit")
 theme_override_font_sizes/font_size = 32
 disabled = true
 text = "Main Menu"
@@ -161,9 +178,34 @@ text = "Main Menu"
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 size_flags_horizontal = 4
+focus_neighbor_bottom = NodePath("../Menu")
 theme_override_font_sizes/font_size = 32
 disabled = true
 text = "Quit"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1555080972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3, 0)
+mesh = SubResource("PlaneMesh_eae6q")
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="." unique_id=1017900511]
+stream = ExtResource("5_7vccs")
+
+[node name="Point" type="AudioStreamPlayer" parent="." unique_id=2063625148]
+stream = ExtResource("6_7vccs")
+
+[node name="Fail" type="AudioStreamPlayer" parent="." unique_id=375081083]
+stream = ExtResource("7_dmvxl")
+
+[node name="Pause" type="AudioStreamPlayer" parent="." unique_id=881532826]
+stream = ExtResource("8_vhkqg")
+
+[node name="Move" type="AudioStreamPlayer" parent="." unique_id=1224685812]
+stream = ExtResource("9_2bo81")
+volume_db = -10.0
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1369638263]
+stream = ExtResource("9_maqxm")
+volume_db = -15.0
 
 [connection signal="pressed" from="PauseMenu/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="PauseMenu/VBoxContainer/Menu" to="." method="_on_menu_pressed"]

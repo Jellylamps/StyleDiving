@@ -1,22 +1,21 @@
 [gd_scene format=3 uid="uid://de4qt2ub7yxea"]
 
 [ext_resource type="Script" uid="uid://dmo3f2aadhu28" path="res://goal_shape.gd" id="1_vo4jf"]
+[ext_resource type="Material" uid="uid://dsp5bv732hedu" path="res://goal.tres" id="2_qdmln"]
+[ext_resource type="Material" uid="uid://domo47rrsnjta" path="res://default.tres" id="3_brcv1"]
+[ext_resource type="Script" uid="uid://bn3ijswjfmf20" path="res://goal_limb.gd" id="4_7vm8n"]
+[ext_resource type="ArrayMesh" uid="uid://2k57bm25bl27" path="res://Part Studio 1 - Part 2.obj" id="4_7043u"]
+[ext_resource type="Material" uid="uid://c2ed4g0ikfjsf" path="res://good.tres" id="5_hk8xv"]
+[ext_resource type="ArrayMesh" uid="uid://bjqstm20iqn1g" path="res://Part Studio 1 - Part 1.obj" id="6_7vm8n"]
+[ext_resource type="ArrayMesh" uid="uid://blaw0bea8271k" path="res://left_foot.obj" id="8_u7xeb"]
+[ext_resource type="ArrayMesh" uid="uid://d1ogm6ug5308r" path="res://right_foot.obj" id="9_j6v2x"]
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_kr401"]
-height = 1.0
+[sub_resource type="SphereMesh" id="SphereMesh_2bo81"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eae6q"]
-blend_mode = 1
-emission_enabled = true
-emission = Color(1, 0, 0, 1)
+[sub_resource type="SphereMesh" id="SphereMesh_bkn8j"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_vo4jf"]
 height = 1.0
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_aw5vu"]
-top_radius = 0.3
-bottom_radius = 0.3
-height = 0.5
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_qdmln"]
 height = 0.5
@@ -28,8 +27,13 @@ collision_mask = 0
 script = ExtResource("1_vo4jf")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=966715081]
-mesh = SubResource("CylinderMesh_kr401")
-surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+mesh = SubResource("SphereMesh_2bo81")
+surface_material_override/0 = ExtResource("2_qdmln")
+
+[node name="Good" type="MeshInstance3D" parent="." unique_id=1733169193]
+visible = false
+mesh = SubResource("SphereMesh_bkn8j")
+surface_material_override/0 = ExtResource("3_brcv1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1010349138]
 shape = SubResource("CylinderShape3D_vo4jf")
@@ -37,10 +41,106 @@ shape = SubResource("CylinderShape3D_vo4jf")
 [node name="Left_Hand" type="CharacterBody3D" parent="." unique_id=2058280201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -1)
 collision_layer = 2
+script = ExtResource("4_7vm8n")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Hand" unique_id=582015447]
-mesh = SubResource("CylinderMesh_aw5vu")
-surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+transform = Transform3D(8.693333, 0, 2.3293715, 0, 9, 0, -2.3293715, 0, 8.693333, 0, 0, 0)
+mesh = ExtResource("4_7043u")
+surface_material_override/0 = ExtResource("2_qdmln")
+surface_material_override/1 = ExtResource("2_qdmln")
+surface_material_override/2 = ExtResource("2_qdmln")
+surface_material_override/3 = ExtResource("2_qdmln")
+surface_material_override/4 = ExtResource("2_qdmln")
+surface_material_override/5 = ExtResource("2_qdmln")
+surface_material_override/6 = ExtResource("2_qdmln")
+surface_material_override/7 = ExtResource("2_qdmln")
+surface_material_override/8 = ExtResource("2_qdmln")
+surface_material_override/9 = ExtResource("2_qdmln")
+surface_material_override/10 = ExtResource("2_qdmln")
+surface_material_override/11 = ExtResource("2_qdmln")
+surface_material_override/12 = ExtResource("2_qdmln")
+surface_material_override/13 = ExtResource("2_qdmln")
+surface_material_override/14 = ExtResource("2_qdmln")
+surface_material_override/15 = ExtResource("2_qdmln")
+surface_material_override/16 = ExtResource("2_qdmln")
+surface_material_override/17 = ExtResource("2_qdmln")
+surface_material_override/18 = ExtResource("2_qdmln")
+surface_material_override/19 = ExtResource("2_qdmln")
+surface_material_override/20 = ExtResource("2_qdmln")
+surface_material_override/21 = ExtResource("2_qdmln")
+surface_material_override/22 = ExtResource("2_qdmln")
+surface_material_override/23 = ExtResource("2_qdmln")
+surface_material_override/24 = ExtResource("2_qdmln")
+surface_material_override/25 = ExtResource("2_qdmln")
+surface_material_override/26 = ExtResource("2_qdmln")
+surface_material_override/27 = ExtResource("2_qdmln")
+surface_material_override/28 = ExtResource("2_qdmln")
+surface_material_override/29 = ExtResource("2_qdmln")
+surface_material_override/30 = ExtResource("2_qdmln")
+surface_material_override/31 = ExtResource("2_qdmln")
+surface_material_override/32 = ExtResource("2_qdmln")
+surface_material_override/33 = ExtResource("2_qdmln")
+surface_material_override/34 = ExtResource("2_qdmln")
+surface_material_override/35 = ExtResource("2_qdmln")
+surface_material_override/36 = ExtResource("2_qdmln")
+surface_material_override/37 = ExtResource("2_qdmln")
+surface_material_override/38 = ExtResource("2_qdmln")
+surface_material_override/39 = ExtResource("2_qdmln")
+surface_material_override/40 = ExtResource("2_qdmln")
+surface_material_override/41 = ExtResource("2_qdmln")
+surface_material_override/42 = ExtResource("2_qdmln")
+surface_material_override/43 = ExtResource("2_qdmln")
+surface_material_override/44 = ExtResource("2_qdmln")
+
+[node name="Good" type="MeshInstance3D" parent="Left_Hand" unique_id=599097999]
+transform = Transform3D(8.693333, 0, 2.3293715, 0, 9, 0, -2.3293715, 0, 8.693333, 0, 0, 0)
+visible = false
+mesh = ExtResource("4_7043u")
+surface_material_override/0 = ExtResource("5_hk8xv")
+surface_material_override/1 = ExtResource("5_hk8xv")
+surface_material_override/2 = ExtResource("5_hk8xv")
+surface_material_override/3 = ExtResource("5_hk8xv")
+surface_material_override/4 = ExtResource("5_hk8xv")
+surface_material_override/5 = ExtResource("5_hk8xv")
+surface_material_override/6 = ExtResource("5_hk8xv")
+surface_material_override/7 = ExtResource("5_hk8xv")
+surface_material_override/8 = ExtResource("5_hk8xv")
+surface_material_override/9 = ExtResource("5_hk8xv")
+surface_material_override/10 = ExtResource("5_hk8xv")
+surface_material_override/11 = ExtResource("5_hk8xv")
+surface_material_override/12 = ExtResource("5_hk8xv")
+surface_material_override/13 = ExtResource("5_hk8xv")
+surface_material_override/14 = ExtResource("5_hk8xv")
+surface_material_override/15 = ExtResource("5_hk8xv")
+surface_material_override/16 = ExtResource("5_hk8xv")
+surface_material_override/17 = ExtResource("5_hk8xv")
+surface_material_override/18 = ExtResource("5_hk8xv")
+surface_material_override/19 = ExtResource("5_hk8xv")
+surface_material_override/20 = ExtResource("5_hk8xv")
+surface_material_override/21 = ExtResource("5_hk8xv")
+surface_material_override/22 = ExtResource("5_hk8xv")
+surface_material_override/23 = ExtResource("5_hk8xv")
+surface_material_override/24 = ExtResource("5_hk8xv")
+surface_material_override/25 = ExtResource("5_hk8xv")
+surface_material_override/26 = ExtResource("5_hk8xv")
+surface_material_override/27 = ExtResource("5_hk8xv")
+surface_material_override/28 = ExtResource("5_hk8xv")
+surface_material_override/29 = ExtResource("5_hk8xv")
+surface_material_override/30 = ExtResource("5_hk8xv")
+surface_material_override/31 = ExtResource("5_hk8xv")
+surface_material_override/32 = ExtResource("5_hk8xv")
+surface_material_override/33 = ExtResource("5_hk8xv")
+surface_material_override/34 = ExtResource("5_hk8xv")
+surface_material_override/35 = ExtResource("5_hk8xv")
+surface_material_override/36 = ExtResource("5_hk8xv")
+surface_material_override/37 = ExtResource("5_hk8xv")
+surface_material_override/38 = ExtResource("5_hk8xv")
+surface_material_override/39 = ExtResource("5_hk8xv")
+surface_material_override/40 = ExtResource("5_hk8xv")
+surface_material_override/41 = ExtResource("5_hk8xv")
+surface_material_override/42 = ExtResource("5_hk8xv")
+surface_material_override/43 = ExtResource("5_hk8xv")
+surface_material_override/44 = ExtResource("5_hk8xv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Hand" unique_id=1155242471]
 shape = SubResource("CylinderShape3D_qdmln")
@@ -48,10 +148,106 @@ shape = SubResource("CylinderShape3D_qdmln")
 [node name="Right_Hand" type="CharacterBody3D" parent="." unique_id=422379760]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -1)
 collision_layer = 2
+script = ExtResource("4_7vm8n")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Hand" unique_id=1702383109]
-mesh = SubResource("CylinderMesh_aw5vu")
-surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+transform = Transform3D(8.693333, 0, -2.3293715, 0, 9, 0, 2.3293715, 0, 8.693333, 0, 0, 0)
+visible = false
+mesh = ExtResource("6_7vm8n")
+surface_material_override/0 = ExtResource("2_qdmln")
+surface_material_override/1 = ExtResource("2_qdmln")
+surface_material_override/2 = ExtResource("2_qdmln")
+surface_material_override/3 = ExtResource("2_qdmln")
+surface_material_override/4 = ExtResource("2_qdmln")
+surface_material_override/5 = ExtResource("2_qdmln")
+surface_material_override/6 = ExtResource("2_qdmln")
+surface_material_override/7 = ExtResource("2_qdmln")
+surface_material_override/8 = ExtResource("2_qdmln")
+surface_material_override/9 = ExtResource("2_qdmln")
+surface_material_override/10 = ExtResource("2_qdmln")
+surface_material_override/11 = ExtResource("2_qdmln")
+surface_material_override/12 = ExtResource("2_qdmln")
+surface_material_override/13 = ExtResource("2_qdmln")
+surface_material_override/14 = ExtResource("2_qdmln")
+surface_material_override/15 = ExtResource("2_qdmln")
+surface_material_override/16 = ExtResource("2_qdmln")
+surface_material_override/17 = ExtResource("2_qdmln")
+surface_material_override/18 = ExtResource("2_qdmln")
+surface_material_override/19 = ExtResource("2_qdmln")
+surface_material_override/20 = ExtResource("2_qdmln")
+surface_material_override/21 = ExtResource("2_qdmln")
+surface_material_override/22 = ExtResource("2_qdmln")
+surface_material_override/23 = ExtResource("2_qdmln")
+surface_material_override/24 = ExtResource("2_qdmln")
+surface_material_override/25 = ExtResource("2_qdmln")
+surface_material_override/26 = ExtResource("2_qdmln")
+surface_material_override/27 = ExtResource("2_qdmln")
+surface_material_override/28 = ExtResource("2_qdmln")
+surface_material_override/29 = ExtResource("2_qdmln")
+surface_material_override/30 = ExtResource("2_qdmln")
+surface_material_override/31 = ExtResource("2_qdmln")
+surface_material_override/32 = ExtResource("2_qdmln")
+surface_material_override/33 = ExtResource("2_qdmln")
+surface_material_override/34 = ExtResource("2_qdmln")
+surface_material_override/35 = ExtResource("2_qdmln")
+surface_material_override/36 = ExtResource("2_qdmln")
+surface_material_override/37 = ExtResource("2_qdmln")
+surface_material_override/38 = ExtResource("2_qdmln")
+surface_material_override/39 = ExtResource("2_qdmln")
+surface_material_override/40 = ExtResource("2_qdmln")
+surface_material_override/41 = ExtResource("2_qdmln")
+surface_material_override/42 = ExtResource("2_qdmln")
+surface_material_override/43 = ExtResource("2_qdmln")
+surface_material_override/44 = ExtResource("2_qdmln")
+
+[node name="Good" type="MeshInstance3D" parent="Right_Hand" unique_id=214358874]
+transform = Transform3D(8.693333, 0, -2.3293715, 0, 9, 0, 2.3293715, 0, 8.693333, 0, 0, 0)
+mesh = ExtResource("6_7vm8n")
+surface_material_override/0 = ExtResource("5_hk8xv")
+surface_material_override/1 = ExtResource("5_hk8xv")
+surface_material_override/2 = ExtResource("5_hk8xv")
+surface_material_override/3 = ExtResource("5_hk8xv")
+surface_material_override/4 = ExtResource("5_hk8xv")
+surface_material_override/5 = ExtResource("5_hk8xv")
+surface_material_override/6 = ExtResource("5_hk8xv")
+surface_material_override/7 = ExtResource("5_hk8xv")
+surface_material_override/8 = ExtResource("5_hk8xv")
+surface_material_override/9 = ExtResource("5_hk8xv")
+surface_material_override/10 = ExtResource("5_hk8xv")
+surface_material_override/11 = ExtResource("5_hk8xv")
+surface_material_override/12 = ExtResource("5_hk8xv")
+surface_material_override/13 = ExtResource("5_hk8xv")
+surface_material_override/14 = ExtResource("5_hk8xv")
+surface_material_override/15 = ExtResource("5_hk8xv")
+surface_material_override/16 = ExtResource("5_hk8xv")
+surface_material_override/17 = ExtResource("5_hk8xv")
+surface_material_override/18 = ExtResource("5_hk8xv")
+surface_material_override/19 = ExtResource("5_hk8xv")
+surface_material_override/20 = ExtResource("5_hk8xv")
+surface_material_override/21 = ExtResource("5_hk8xv")
+surface_material_override/22 = ExtResource("5_hk8xv")
+surface_material_override/23 = ExtResource("5_hk8xv")
+surface_material_override/24 = ExtResource("5_hk8xv")
+surface_material_override/25 = ExtResource("5_hk8xv")
+surface_material_override/26 = ExtResource("5_hk8xv")
+surface_material_override/27 = ExtResource("5_hk8xv")
+surface_material_override/28 = ExtResource("5_hk8xv")
+surface_material_override/29 = ExtResource("5_hk8xv")
+surface_material_override/30 = ExtResource("5_hk8xv")
+surface_material_override/31 = ExtResource("5_hk8xv")
+surface_material_override/32 = ExtResource("5_hk8xv")
+surface_material_override/33 = ExtResource("5_hk8xv")
+surface_material_override/34 = ExtResource("5_hk8xv")
+surface_material_override/35 = ExtResource("5_hk8xv")
+surface_material_override/36 = ExtResource("5_hk8xv")
+surface_material_override/37 = ExtResource("5_hk8xv")
+surface_material_override/38 = ExtResource("5_hk8xv")
+surface_material_override/39 = ExtResource("5_hk8xv")
+surface_material_override/40 = ExtResource("5_hk8xv")
+surface_material_override/41 = ExtResource("5_hk8xv")
+surface_material_override/42 = ExtResource("5_hk8xv")
+surface_material_override/43 = ExtResource("5_hk8xv")
+surface_material_override/44 = ExtResource("5_hk8xv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Hand" unique_id=620576591]
 shape = SubResource("CylinderShape3D_qdmln")
@@ -59,10 +255,52 @@ shape = SubResource("CylinderShape3D_qdmln")
 [node name="Left_Foot" type="CharacterBody3D" parent="." unique_id=1150963926]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
 collision_layer = 2
+script = ExtResource("4_7vm8n")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Left_Foot" unique_id=1474396073]
-mesh = SubResource("CylinderMesh_aw5vu")
-surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+transform = Transform3D(13.787308, 0, 2.4310746, 0, 14, 0, -2.4310746, 0, 13.787308, 0, 0, 0)
+mesh = ExtResource("8_u7xeb")
+surface_material_override/0 = ExtResource("2_qdmln")
+surface_material_override/1 = ExtResource("2_qdmln")
+surface_material_override/2 = ExtResource("2_qdmln")
+surface_material_override/3 = ExtResource("2_qdmln")
+surface_material_override/4 = ExtResource("2_qdmln")
+surface_material_override/5 = ExtResource("2_qdmln")
+surface_material_override/6 = ExtResource("2_qdmln")
+surface_material_override/7 = ExtResource("2_qdmln")
+surface_material_override/8 = ExtResource("2_qdmln")
+surface_material_override/9 = ExtResource("2_qdmln")
+surface_material_override/10 = ExtResource("2_qdmln")
+surface_material_override/11 = ExtResource("2_qdmln")
+surface_material_override/12 = ExtResource("2_qdmln")
+surface_material_override/13 = ExtResource("2_qdmln")
+surface_material_override/14 = ExtResource("2_qdmln")
+surface_material_override/15 = ExtResource("2_qdmln")
+surface_material_override/16 = ExtResource("2_qdmln")
+surface_material_override/17 = ExtResource("2_qdmln")
+
+[node name="Good" type="MeshInstance3D" parent="Left_Foot" unique_id=38521733]
+transform = Transform3D(13.787308, 0, 2.4310746, 0, 14, 0, -2.4310746, 0, 13.787308, 0, 0, 0)
+visible = false
+mesh = ExtResource("8_u7xeb")
+surface_material_override/0 = ExtResource("5_hk8xv")
+surface_material_override/1 = ExtResource("5_hk8xv")
+surface_material_override/2 = ExtResource("5_hk8xv")
+surface_material_override/3 = ExtResource("5_hk8xv")
+surface_material_override/4 = ExtResource("5_hk8xv")
+surface_material_override/5 = ExtResource("5_hk8xv")
+surface_material_override/6 = ExtResource("5_hk8xv")
+surface_material_override/7 = ExtResource("5_hk8xv")
+surface_material_override/8 = ExtResource("5_hk8xv")
+surface_material_override/9 = ExtResource("5_hk8xv")
+surface_material_override/10 = ExtResource("5_hk8xv")
+surface_material_override/11 = ExtResource("5_hk8xv")
+surface_material_override/12 = ExtResource("5_hk8xv")
+surface_material_override/13 = ExtResource("5_hk8xv")
+surface_material_override/14 = ExtResource("5_hk8xv")
+surface_material_override/15 = ExtResource("5_hk8xv")
+surface_material_override/16 = ExtResource("5_hk8xv")
+surface_material_override/17 = ExtResource("5_hk8xv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Left_Foot" unique_id=1220656227]
 shape = SubResource("CylinderShape3D_qdmln")
@@ -70,10 +308,52 @@ shape = SubResource("CylinderShape3D_qdmln")
 [node name="Right_Foot" type="CharacterBody3D" parent="." unique_id=1467066964]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
 collision_layer = 2
+script = ExtResource("4_7vm8n")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Right_Foot" unique_id=1439842726]
-mesh = SubResource("CylinderMesh_aw5vu")
-surface_material_override/0 = SubResource("StandardMaterial3D_eae6q")
+transform = Transform3D(13.787308, 0, -2.4310746, 0, 14, 0, 2.4310746, 0, 13.787308, 0, 0, 0)
+visible = false
+mesh = ExtResource("9_j6v2x")
+surface_material_override/0 = ExtResource("2_qdmln")
+surface_material_override/1 = ExtResource("2_qdmln")
+surface_material_override/2 = ExtResource("2_qdmln")
+surface_material_override/3 = ExtResource("2_qdmln")
+surface_material_override/4 = ExtResource("2_qdmln")
+surface_material_override/5 = ExtResource("2_qdmln")
+surface_material_override/6 = ExtResource("2_qdmln")
+surface_material_override/7 = ExtResource("2_qdmln")
+surface_material_override/8 = ExtResource("2_qdmln")
+surface_material_override/9 = ExtResource("2_qdmln")
+surface_material_override/10 = ExtResource("2_qdmln")
+surface_material_override/11 = ExtResource("2_qdmln")
+surface_material_override/12 = ExtResource("2_qdmln")
+surface_material_override/13 = ExtResource("2_qdmln")
+surface_material_override/14 = ExtResource("2_qdmln")
+surface_material_override/15 = ExtResource("2_qdmln")
+surface_material_override/16 = ExtResource("2_qdmln")
+surface_material_override/17 = ExtResource("2_qdmln")
+
+[node name="Good" type="MeshInstance3D" parent="Right_Foot" unique_id=444152542]
+transform = Transform3D(13.787308, 0, -2.4310746, 0, 14, 0, 2.4310746, 0, 13.787308, 0, 0, 0)
+mesh = ExtResource("9_j6v2x")
+surface_material_override/0 = ExtResource("5_hk8xv")
+surface_material_override/1 = ExtResource("5_hk8xv")
+surface_material_override/2 = ExtResource("5_hk8xv")
+surface_material_override/3 = ExtResource("5_hk8xv")
+surface_material_override/4 = ExtResource("5_hk8xv")
+surface_material_override/5 = ExtResource("5_hk8xv")
+surface_material_override/6 = ExtResource("5_hk8xv")
+surface_material_override/7 = ExtResource("5_hk8xv")
+surface_material_override/8 = ExtResource("5_hk8xv")
+surface_material_override/9 = ExtResource("5_hk8xv")
+surface_material_override/10 = ExtResource("5_hk8xv")
+surface_material_override/11 = ExtResource("5_hk8xv")
+surface_material_override/12 = ExtResource("5_hk8xv")
+surface_material_override/13 = ExtResource("5_hk8xv")
+surface_material_override/14 = ExtResource("5_hk8xv")
+surface_material_override/15 = ExtResource("5_hk8xv")
+surface_material_override/16 = ExtResource("5_hk8xv")
+surface_material_override/17 = ExtResource("5_hk8xv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Right_Foot" unique_id=1902129382]
 shape = SubResource("CylinderShape3D_qdmln")

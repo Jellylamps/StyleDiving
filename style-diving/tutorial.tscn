@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brn7s10bmvvd2"]
 
 [ext_resource type="Script" uid="uid://ccp60cbuq2c18" path="res://tutorial.gd" id="1_7n6eb"]
+[ext_resource type="AudioStream" uid="uid://civ0go5qcya0k" path="res://whoosh.mp3" id="2_yb1ct"]
 
 [node name="Tutorial" type="Control" unique_id=1119117711]
 layout_mode = 3
@@ -10,6 +11,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_7n6eb")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=437163966]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.058000013, 0.37989995, 0.58, 1)
 
 [node name="Label" type="Label" parent="." unique_id=187272194]
 layout_mode = 1
@@ -53,5 +63,8 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
 text = "Back"
+
+[node name="Whoosh" type="AudioStreamPlayer" parent="." unique_id=1933363420]
+stream = ExtResource("2_yb1ct")
 
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

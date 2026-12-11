@@ -12,6 +12,12 @@ extends Node3D
 @onready var end_text = $EndMenu/VBoxContainer/EndText
 @onready var score_text = $HUD/BoxContainer/MarginContainer/Score
 @onready var time_text = $HUD/BoxContainer/MarginContainer3/Time
+@onready var whoosh = $Whoosh
+@onready var point = $Point
+@onready var fail = $Fail
+@onready var pause_sfx = $Pause
+@onready var move = $Move
+@onready var music = $Music
 
 var paused = false
 var score = 0
@@ -22,24 +28,31 @@ var ending = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	reset()
+	music.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if player.get_pose() == goal_shape.get_pose() and !paused:
+		point.play()
 		reset()
 		score += 1
 		score_text.text = "Score: " + str(score)
 	if Input.is_action_just_pressed("pause") and !ending:
 		pause()
+	goal_shape.color_grade(player.get_pose())
 	time -= delta
 	display_time = snapped(time, 0.01)
 	time_text.text = "Time: " + str(display_time)
+	if ending:
+		time_text.text = "Time: 0.00"
 	if time < 0:
-		time = 0
-		#time_text.text = "Time: 0.00"
+		fail.play()
+		time = 10
 		ending = true
 		end()
+	if Input.is_action_just_pressed("down") or Input.is_action_just_pressed("left") or Input.is_action_just_pressed("right") or Input.is_action_just_pressed("up"):
+		move.play()
 
 
 func reset() -> void:
@@ -47,7 +60,9 @@ func reset() -> void:
 	goal_shape.randomize()
 
 func pause() -> void:
+	pause_sfx.play()
 	if paused:
+		music.stream_paused = false
 		blur.hide()
 		pause_menu.hide()
 		resume_button.disabled = true
@@ -55,6 +70,7 @@ func pause() -> void:
 		Engine.time_scale = 1
 		player.enable()
 	else:
+		music.stream_paused = true
 		blur.show()
 		pause_menu.show()
 		resume_button.disabled = false
@@ -76,6 +92,7 @@ func end() -> void:
 
 
 func _on_resume_pressed() -> void:
+	whoosh.play()
 	blur.hide()
 	pause_menu.hide()
 	resume_button.disabled = true
@@ -87,9 +104,13 @@ func _on_resume_pressed() -> void:
 
 func _on_menu_pressed() -> void:
 	Engine.time_scale = 1
+	whoosh.play()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 
 
 func _on_quit_pressed() -> void:
-	print("Quitting...")
+	Engine.time_scale = 1
+	whoosh.play()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().quit()
